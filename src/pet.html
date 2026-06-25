@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐾 Pet Adoption Paradise 🐾</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#eaf8ff;
+color:#333;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:white;
+box-shadow:0 2px 15px rgba(0,0,0,0.1);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#6c63ff;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+text-decoration:none;
+font-weight:600;
+color:#444;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#ff69b4;
+}
+
+/* HERO */
+
+.hero{
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:40px;
+background:linear-gradient(
+135deg,
+#b5e8ff,
+#ffe0f0,
+#e7dcff
+);
+}
+
+.hero-content{
+max-width:800px;
+}
+
+.hero img{
+width:280px;
+border-radius:50%;
+border:8px solid white;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+margin-bottom:20px;
+}
+
+.hero h1{
+font-size:55px;
+color:#6c63ff;
+}
+
+.hero p{
+font-size:22px;
+margin-top:15px;
+}
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:15px 35px;
+background:#ff69b4;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* SECTION */
+
+section{
+padding:80px 8%;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+color:#6c63ff;
+margin-bottom:50px;
+}
+
+/* CATEGORIES */
+
+.categories{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+}
+
+.category{
+background:white;
+padding:25px;
+text-align:center;
+border-radius:20px;
+font-size:24px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* PETS */
+
+.pet-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.pet-card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+cursor:pointer;
+transition:.4s;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.pet-card:hover{
+transform:translateY(-10px);
+}
+
+.pet-card img{
+width:100%;
+height:230px;
+object-fit:cover;
+}
+
+.pet-info{
+padding:15px;
+}
+
+.pet-info h3{
+color:#6c63ff;
+}
+
+.price{
+color:#ff4081;
+font-weight:bold;
+}
+
+/* WHY ADOPT */
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.feature{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.stat{
+background:#fff;
+padding:30px;
+text-align:center;
+border-radius:20px;
+font-size:22px;
+font-weight:bold;
+}
+
+/* REVIEWS */
+
+.reviews{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.review{
+background:white;
+padding:25px;
+border-radius:20px;
+}
+
+/* FORM */
+
+form{
+max-width:700px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+}
+
+input,select,textarea{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+button{
+padding:15px 30px;
+border:none;
+background:#6c63ff;
+color:white;
+border-radius:30px;
+cursor:pointer;
+}
+
+/* ABOUT CONTACT */
+
+.about,.contact{
+background:white;
+padding:40px;
+border-radius:20px;
+}
+
+/* FOOTER */
+
+footer{
+background:#6c63ff;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.modal-content{
+background:white;
+width:90%;
+max-width:550px;
+padding:25px;
+border-radius:20px;
+position:relative;
+text-align:center;
+}
+
+.modal-content img{
+width:100%;
+height:300px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.close{
+position:absolute;
+top:10px;
+right:20px;
+font-size:30px;
+cursor:pointer;
+}
+
+.adopt-btn{
+background:#ff4081;
+padding:15px 25px;
+border-radius:30px;
+color:white;
+text-decoration:none;
+display:inline-block;
+margin-top:15px;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">🐾 Pet Paradise</div>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#pets">Pets</a></li>
+<li><a href="#adoption">Adoption</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+
+
+<section>
+<h2 class="title">🌟 Categories</h2>
+<div class="categories">
+<div class="category">🐶 Dogs</div>
+<div class="category">🐱 Cats</div>
+<div class="category">🐰 Rabbits</div>
+<div class="category">🐠 Fish</div>
+<div class="category">🦜 Birds</div>
+</div>
+</section>
+
+<section id="pets">
+<h2 class="title">🐾 Available Pets</h2>
+
+<div class="pet-grid" id="petContainer"></div>
+</section>
+
+<section>
+<h2 class="title">❤️ Why Adopt?</h2>
+
+<div class="features">
+<div class="feature">🏠 Give a loving home</div>
+<div class="feature">🐾 Save a life</div>
+<div class="feature">😊 Gain a best friend</div>
+</div>
+</section>
+
+<section>
+<h2 class="title">🎉 Fun Statistics</h2>
+
+<div class="stats">
+<div class="stat">🐶 500+ Pets Adopted</div>
+<div class="stat">❤️ 1200+ Happy Families</div>
+<div class="stat">🏠 150+ Pets Waiting</div>
+</div>
+</section>
+
+<section>
+<h2 class="title">💬 Happy Reviews</h2>
+
+<div class="reviews">
+<div class="review">
+⭐⭐⭐⭐⭐<br><br>
+Bella the rabbit is adorable! 🐰💖
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐<br><br>
+Charlie became our best friend 🐶❤️
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐<br><br>
+Amazing adoption experience 🌈✨
+</div>
+</div>
+</section>
+
+<section id="adoption">
+<h2 class="title">📋 Adoption Form</h2>
+
+<form>
+<input type="text" placeholder="👤 Full Name" required>
+
+<input type="email" placeholder="📧 Email" required>
+
+<input type="tel" placeholder="📱 Phone">
+
+<select>
+<option>Select Pet Type</option>
+<option>Dog</option>
+<option>Cat</option>
+<option>Rabbit</option>
+<option>Fish</option>
+</select>
+
+<textarea rows="5" placeholder="Why do you want to adopt? ❤️"></textarea>
+
+<button type="submit">🐾 Submit Application</button>
+</form>
+</section>
+
+<section id="about">
+<h2 class="title">🌈 About Us</h2>
+
+<div class="about">
+We connect loving families with adorable pets. Our mission is to help every pet find a safe, caring, and forever home ❤️🐾.
+</div>
+</section>
+
+<section id="contact">
+<h2 class="title">📞 Contact Us</h2>
+
+<div class="contact">
+📧 petparadise@gmail.com<br><br>
+📱 +91 98765 43210<br><br>
+📍 Pet Paradise Adoption Center
+</div>
+</section>
+
+<footer>
+🐾 Made with Love for Pets ❤️
+</footer>
+
+<!-- Modal -->
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close">&times;</span>
+
+<img id="modalImg">
+
+<h2 id="modalName"></h2>
+
+<p id="modalBreed"></p>
+<p id="modalAge"></p>
+<p id="modalGender"></p>
+<p id="modalRating"></p>
+<p id="modalDesc"></p>
+
+<a href="#adoption" class="adopt-btn">❤️ Adopt Me</a>
+
+</div>
+</div>
+
+<script>
+
+const pets=[
+
+{
+name:"Bella",
+breed:"Dog",
+age:"2 Years",
+gender:"Female",
+rating:"⭐⭐⭐⭐⭐",
+amount:"₹5000",
+img:"https://images.unsplash.com/photo-1517849845537-4d257902454a",
+desc:"Friendly and playful dog."
+},
+
+{
+name:"Milo",
+breed:"Cat",
+age:"1 Year",
+gender:"Male",
+rating:"⭐⭐⭐⭐⭐",
+amount:"₹4000",
+img:"https://images.unsplash.com/photo-1518791841217-8f162f1e1131",
+desc:"Cute and cuddly kitten."
+},
+
+{
+name:"Snowy",
+breed:"Rabbit",
+age:"8 Months",
+gender:"Female",
+rating:"⭐⭐⭐⭐⭐",
+amount:"₹3000",
+img:"https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308",
+desc:"Soft fluffy rabbit."
+},
+
+{
+name:"Goldie",
+breed:"Fish",
+age:"6 Months",
+gender:"Male",
+rating:"⭐⭐⭐⭐",
+amount:"₹1000",
+img:"https://images.unsplash.com/photo-1524704654690-b56c05c78a00",
+desc:"Beautiful golden fish."
+},
+
+{
+name:"Rio",
+breed:"Parrot",
+age:"2 Years",
+gender:"Male",
+rating:"⭐⭐⭐⭐⭐",
+amount:"₹3500",
+img:"https://images.unsplash.com/photo-1552728089-57bdde30beb3",
+desc:"Smart talking parrot."
+},
+
+{
+name:"Cookie",
+breed:"Hamster",
+age:"5 Months",
+gender:"Female",
+rating:"⭐⭐⭐⭐",
+amount:"₹1200",
+img:"https://images.unsplash.com/photo-1425082661705-1834bfd09dca",
+desc:"Tiny cute hamster."
+},
+
+{
+name:"Shelly",
+breed:"Turtle",
+age:"3 Years",
+gender:"Female",
+rating:"⭐⭐⭐⭐",
+amount:"₹2500",
+img:"https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f",
+desc:"Calm pet turtle."
+},
+
+{
+name:"Spike",
+breed:"Hedgehog",
+age:"1 Year",
+gender:"Male",
+rating:"⭐⭐⭐⭐⭐",
+amount:"₹2800",
+img:"https://images.unsplash.com/photo-1516934024742-b461fba47600",
+desc:"Adorable hedgehog."
+},
+
+{
+name:"Love",
+breed:"Lovebird",
+age:"1 Year",
+gender:"Female",
+rating:"⭐⭐⭐⭐⭐",
+amount:"₹2200",
+img:"https://images.unsplash.com/photo-1444464666168-49d633b86797",
+desc:"Colorful lovebird."
+},
+
+{
+name:"Charlie",
+breed:"Golden Retriever",
+age:"2 Years",
+gender:"Male",
+rating:"⭐⭐⭐⭐⭐",
+amount:"₹6000",
+img:"https://images.unsplash.com/photo-1552053831-71594a27632d",
+desc:"Loyal and loving companion."
+}
+
+];
+
+const container=document.getElementById("petContainer");
+
+pets.forEach((pet)=>{
+
+container.innerHTML+=`
+
+<div class="pet-card"
+onclick='showPet(${JSON.stringify(pet)})'>
+
+<img src="${pet.img}">
+
+<div class="pet-info">
+<h3>${pet.name}</h3>
+<p>🐾 ${pet.breed}</p>
+<p>🎂 ${pet.age}</p>
+<p class="price">${pet.amount}</p>
+<p>${pet.rating}</p>
+</div>
+
+</div>
+
+`;
+
+});
+
+function showPet(pet){
+
+document.getElementById("modal").style.display="flex";
+
+document.getElementById("modalImg").src=pet.img;
+document.getElementById("modalName").innerHTML="🐾 "+pet.name;
+document.getElementById("modalBreed").innerHTML="Breed: "+pet.breed;
+document.getElementById("modalAge").innerHTML="Age: "+pet.age;
+document.getElementById("modalGender").innerHTML="Gender: "+pet.gender;
+document.getElementById("modalRating").innerHTML="Rating: "+pet.rating;
+document.getElementById("modalDesc").innerHTML=pet.desc;
+
+}
+
+document.querySelector(".close").onclick=()=>{
+document.getElementById("modal").style.display="none";
+}
+
+window.onclick=(e)=>{
+if(e.target==document.getElementById("modal")){
+document.getElementById("modal").style.display="none";
+}
+}
+
+</script>
+
+</body>
+</html>

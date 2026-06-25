@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎀 To-Do List</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#e9ccd8;
+    font-family:'Quicksand',sans-serif;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Floating Decorations */
+.floating{
+    position:absolute;
+    font-size:35px;
+    animation:float 6s ease-in-out infinite;
+    opacity:0.8;
+}
+
+.f1{top:8%;left:8%;}
+.f2{top:15%;right:10%;}
+.f3{bottom:15%;left:10%;}
+.f4{bottom:10%;right:8%;}
+.f5{top:50%;left:5%;}
+.f6{top:55%;right:5%;}
+.f7{top:5%;left:50%;}
+.f8{bottom:5%;left:50%;}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+}
+
+.container{
+    width:480px;
+    background:#f8edf1;
+    padding:30px;
+    border-radius:35px;
+    box-shadow:0 15px 40px rgba(255,105,180,0.15);
+    text-align:center;
+    z-index:10;
+}
+
+h1{
+    font-family:'Pacifico',cursive;
+    color:#f06da9;
+    margin-bottom:15px;
+    font-size:2.3rem;
+}
+
+.dog{
+    font-size:100px;
+    margin-bottom:15px;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+input{
+    flex:1;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:20px;
+    background:#f4dde5;
+    font-size:16px;
+}
+
+.add-btn{
+    border:none;
+    background:#f57ba8;
+    color:white;
+    padding:15px 20px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.add-btn:hover{
+    transform:scale(1.08);
+}
+
+ul{
+    list-style:none;
+}
+
+li{
+    background:white;
+    margin:12px 0;
+    padding:15px;
+    border-radius:22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.task-text{
+    text-align:left;
+    flex:1;
+    font-size:18px;
+}
+
+.buttons{
+    display:flex;
+    gap:10px;
+}
+
+.edit-btn{
+    border:none;
+    background:#f7c857;
+    padding:10px 16px;
+    border-radius:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.delete-btn{
+    border:none;
+    background:#f59ca8;
+    color:white;
+    padding:10px 16px;
+    border-radius:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.edit-btn:hover,
+.delete-btn:hover{
+    transform:scale(1.1);
+}
+
+.footer{
+    margin-top:20px;
+    color:#f06da9;
+    font-size:18px;
+}
+
+/* Quote Section */
+.quote{
+    margin-top:20px;
+    background:#fff;
+    padding:15px;
+    border-radius:20px;
+    color:#f06da9;
+    font-weight:600;
+    font-size:15px;
+}
+
+/* Clock */
+.clock{
+    margin-top:15px;
+    color:#f06da9;
+    font-weight:bold;
+    font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Decorations -->
+<div class="floating f1">💖</div>
+<div class="floating f2">🎀</div>
+<div class="floating f3">🌸</div>
+<div class="floating f4">✨</div>
+<div class="floating f5">💕</div>
+<div class="floating f6">🌷</div>
+<div class="floating f7">🎀</div>
+<div class="floating f8">💗</div>
+
+<div class="container">
+
+    <h1>🌸 To-Do List</h1>
+
+    <div class="dog">🐶</div>
+
+    <div class="input-box">
+        <input type="text" id="taskInput" placeholder="✨ Add a cute task...">
+        <button class="add-btn" onclick="addTask()">💕 Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <div class="quote">
+        🌷 "Small progress is still progress. Keep going!" 🌷
+    </div>
+
+    <div class="clock" id="clock"></div>
+
+    <div class="footer">
+        🎀 Stay Motivated & Productive! 🎀
+    </div>
+
+</div>
+
+<script>
+function addTask(){
+
+    const input = document.getElementById("taskInput");
+    const task = input.value.trim();
+
+    if(task === "") return;
+
+    const li = document.createElement("li");
+
+    li.innerHTML = `
+        <span class="task-text">${task}</span>
+
+        <div class="buttons">
+            <button class="edit-btn">✏️</button>
+            <button class="delete-btn">🗑️</button>
+        </div>
+    `;
+
+    li.querySelector(".delete-btn").onclick = () => {
+        li.remove();
+    };
+
+    li.querySelector(".edit-btn").onclick = () => {
+        const text = li.querySelector(".task-text");
+
+        const newTask = prompt(
+            "Edit your task:",
+            text.textContent
+        );
+
+        if(newTask && newTask.trim() !== ""){
+            text.textContent = newTask;
+        }
+    };
+
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = "";
+}
+
+document.getElementById("taskInput")
+.addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        addTask();
+    }
+});
+
+/* Live Clock */
+function updateClock(){
+    const now = new Date();
+    document.getElementById("clock").innerHTML =
+    "⏰ " + now.toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+updateClock();
+</script>
+
+</body>
+</html>
